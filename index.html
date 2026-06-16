@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tale Stars Help</title>
+    <link rel="icon" type="image/png" href="https://telegram.im/img/talebrawl">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #060b11;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            animation: fly linear infinite;
+            opacity: 0;
+        }
+
+        .star:nth-child(1) { width: 2px; height: 2px; top: 15%; left: 20%; animation-duration: 8s; animation-delay: 0s; }
+        .star:nth-child(2) { width: 3px; height: 3px; top: 35%; left: 75%; animation-duration: 12s; animation-delay: 1s; }
+        .star:nth-child(3) { width: 1.5px; height: 1.5px; top: 70%; left: 10%; animation-duration: 6s; animation-delay: 3s; }
+        .star:nth-child(4) { width: 2.5px; height: 2.5px; top: 50%; left: 45%; animation-duration: 10s; animation-delay: 2s; }
+        .star:nth-child(5) { width: 2px; height: 2px; top: 80%; left: 85%; animation-duration: 9s; animation-delay: 4s; }
+        .star:nth-child(6) { width: 3px; height: 3px; top: 20%; left: 60%; animation-duration: 14s; animation-delay: 0.5s; }
+        .star:nth-child(7) { width: 1.5px; height: 1.5px; top: 60%; left: 30%; animation-duration: 7s; animation-delay: 5s; }
+        .star:nth-child(8) { width: 2px; height: 2px; top: 10%; left: 80%; animation-duration: 11s; animation-delay: 1.5s; }
+        .star:nth-child(9) { width: 2.5px; height: 2.5px; top: 90%; left: 40%; animation-duration: 13s; animation-delay: 2.5s; }
+        .star:nth-child(10) { width: 1.5px; height: 1.5px; top: 40%; left: 90%; animation-duration: 8s; animation-delay: 3.5s; }
+
+        @keyframes fly {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, rgba(6, 11, 17, 0) 70%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #f1f5f9;
+        }
+
+        .marketplace-btn {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .marketplace-btn:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+        }
+
+        .content-section {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px 20px 100px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .content-section.active {
+            display: flex;
+        }
+
+        h1 {
+            font-size: 86px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            color: #ffffff;
+            margin-bottom: 12px;
+            background: linear-gradient(to bottom, #ffffff 50%, #cbd5e1);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+        }
+
+        .description {
+            font-size: 18px;
+            color: #94a3b8;
+            max-width: 620px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-android {
+            background-color: #0088cc;
+            color: white;
+            box-shadow: 0 4px 20px rgba(0, 136, 204, 0.25);
+        }
+
+        .btn-android:hover {
+            box-shadow: 0 6px 24px rgba(0, 136, 204, 0.4);
+        }
+
+        .btn-ios {
+            background-color: #5865f2;
+            color: white;
+            box-shadow: 0 4px 20px rgba(88, 101, 242, 0.25);
+        }
+
+        .btn-ios:hover {
+            box-shadow: 0 6px 24px rgba(88, 101, 242, 0.4);
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            padding: 16px 40px;
+            font-size: 16px;
+            border-radius: 28px;
+            box-shadow: 0 4px 20px rgba(29, 78, 216, 0.3);
+            border: none;
+            outline: none;
+        }
+
+        .btn-copy:hover {
+            box-shadow: 0 6px 24px rgba(29, 78, 216, 0.5);
+        }
+
+        .live-stats {
+            display: flex;
+            gap: 32px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 28px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .stat-item strong {
+            color: #f1f5f9;
+        }
+
+        .stat-item .dot {
+            width: 6px;
+            height: 6px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .features-grid {
+            display: flex;
+            gap: 16px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .feature-card {
+            flex: 1;
+            background: rgba(15, 23, 42, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 20px;
+            border-radius: 20px;
+            text-align: left;
+            transition: border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 18px;
+            color: #3b82f6;
+            margin-bottom: 10px;
+        }
+
+        .feature-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .tutorial-container {
+            width: 100%;
+            max-width: 680px;
+            text-align: left;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .config-container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .config-info {
+            text-align: center;
+            font-size: 15px;
+            color: #94a3b8;
+            line-height: 1.6;
+        }
+
+        .config-info .primary-note {
+            color: #3b82f6;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .config-info .secondary-note {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        .tutorial-title {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #ffffff;
+        }
+
+        .tutorial-title i {
+            color: #0088cc;
+        }
+
+        .tutorial-title i.fa-apple {
+            color: #ffffff;
+        }
+
+        .method-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 4px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            gap: 4px;
+        }
+
+        .method-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .method-tab.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .method-content {
+            display: none;
+        }
+
+        .method-content.active {
+            display: block;
+        }
+
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .step-number {
+            background: rgba(59, 130, 246, 0.15);
+            color: #3b82f6;
+            font-weight: 700;
+            font-size: 13px;
+            min-width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        #android-section .step-number {
+            background: rgba(0, 136, 204, 0.15);
+            color: #0088cc;
+            border-color: rgba(0, 136, 204, 0.3);
+        }
+
+        .step-text {
+            font-size: 15px;
+            color: #e2e8f0;
+            line-height: 1.5;
+            font-weight: 500;
+            padding-top: 3px;
+        }
+
+        .step-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed #3b82f6;
+            transition: color 0.2s;
+        }
+
+        .step-link:hover {
+            color: #60a5fa;
+            border-bottom-style: solid;
+        }
+
+        .step-img {
+            width: 100%;
+            max-width: 440px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin-left: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .tutorial-video {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 12px 0 12px 40px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.6);
+            background-color: #000;
+        }
+
+        .warning-box {
+            margin-top: 28px;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .warning-box i {
+            color: #ef4444;
+            font-size: 22px;
+        }
+
+        .info-box {
+            margin-top: 16px;
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 16px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-left: 40px;
+        }
+
+        .info-box i {
+            color: #3b82f6;
+            font-size: 20px;
+        }
+
+        .info-text, .warning-text {
+            font-size: 14px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        .info-text strong {
+            color: #3b82f6;
+            font-weight: 700;
+        }
+
+        .warning-text strong {
+            color: #ef4444;
+            font-weight: 700;
+        }
+
+        .extra-box {
+            margin-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .extra-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .extra-title i {
+            color: #eab308;
+        }
+
+        /* Troubleshoot Accordion Styles */
+        .troubleshoot-section {
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+        }
+
+        .troubleshoot-heading {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .troubleshoot-heading i {
+            color: #ef4444;
+        }
+
+        .accordion-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .accordion-item:hover {
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .accordion-header {
+            padding: 16px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .accordion-header span {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .accordion-header i.fa-chevron-down {
+            font-size: 13px;
+            color: #64748b;
+            transition: transform 0.2s ease;
+        }
+
+        .accordion-item.active .accordion-header i.fa-chevron-down {
+            transform: rotate(180deg);
+            color: #ef4444;
+        }
+
+        .accordion-content {
+            display: none;
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .click-fix-trigger {
+            color: #ef4444;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .click-fix-trigger:hover {
+            color: #f87171;
+        }
+
+        nav.bottom-nav {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(20, 26, 35, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 6px;
+            border-radius: 32px;
+            display: flex;
+            gap: 4px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 52px;
+            border-radius: 24px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 500;
+            gap: 4px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .nav-item i {
+            font-size: 16px;
+        }
+
+        .nav-item.active {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .nav-item:hover:not(.active) {
+            color: #cbd5e1;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 16px 24px; }
+            h1 { font-size: 46px; }
+            .description { font-size: 15px; }
+            .button-group { flex-direction: column; width: 100%; max-width: 280px; margin-bottom: 24px; }
+            .btn { justify-content: center; }
+            .live-stats { flex-direction: column; gap: 10px; padding: 14px; margin-bottom: 32px; }
+            .features-grid { flex-direction: column; gap: 14px; }
+            .tutorial-container, .config-container { padding: 20px; }
+            .step-img, .tutorial-video, .info-box { margin-left: 0; max-width: 100%; }
+            .tutorial-title { font-size: 22px; }
+            nav.bottom-nav { width: 95%; max-width: 380px; justify-content: space-around; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container">
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+        <div class="star"></div>
+    </div>
+
+    <header>
+        <div class="logo-container" onclick="showSection('home')">
+            <img src="https://telegram.im/img/talebrawl" alt="Logo" class="logo-img">
+            <div class="logo-text">TaleMods</div>
+        </div>
+        <a href="https://t.me/talepaybot" target="_blank" class="marketplace-btn">
+            <i class="fa-regular fa-paper-plane"></i> Open Marketplace
+        </a>
+    </header>
+
+    <main id="home-section" class="content-section active">
+        <h1>TALE STARS HELP</h1>
+        <p class="description">Learn how to properly download Tale Stars and easily fix all setup errors.</p>
+        
+        <div class="button-group">
+            <div class="btn btn-android" onclick="showSection('android')">
+                <i class="fa-brands fa-android"></i> Android
+            </div>
+            <div class="btn btn-ios" onclick="showSection('ios')">
+                <i class="fa-brands fa-apple"></i> iOS
+            </div>
+        </div>
+
+        <div class="live-stats">
+            <div class="stat-item"><span class="dot"></span> Service Status: <strong>Online</strong></div>
+            <div class="stat-item"><i class="fa-solid fa-download"></i> Downloads: <strong>300k+</strong></div>
+            <div class="stat-item"><i class="fa-solid fa-code-version"></i> Current Build: <strong>v9.4</strong></div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="feature-title">Easy Setup</div>
+                <div class="feature-desc">Simple, one-click installation process directly through our configuration files.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="feature-title">Safe & Clean</div>
+                <div class="feature-desc">All files are thoroughly checked and verified to ensure maximum security for your system.</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-rotate"></i></div>
+                <div class="feature-title">Auto Updates</div>
+                <div class="feature-desc">Stay ahead with lightning fast patches and immediate bug fixes automatically rolled out.</div>
+            </div>
+        </div>
+    </main>
+
+    <main id="android-section" class="content-section">
+        <div class="tutorial-container">
+            <div class="tutorial-title">
+                <i class="fa-brands fa-android"></i> Android Installation Guide
+            </div>
+            
+            <ul class="step-list">
+                <li class="step-item">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Head over to our official Telegram channel <a href="https://t.me/talebrawl" target="_blank" class="step-link">t.me/talebrawl</a> and download the <strong>Tale Stars 9.4v.apk</strong> file.</div>
+                    </div>
+                    <img src="https://i.imgur.com/ys0S1kF.png" alt="Download Step" class="step-img">
+                </li>
+                
+                <li class="step-item">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Wait completely for the download process to finish. Once it is fully downloaded, click on the file exactly as shown in the picture below.</div>
+                    </div>
+                    <img src="https://i.imgur.com/oe5O7s9.png" alt="Install Step" class="step-img">
+                </li>
+
+                <li class="step-item">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Allow installation from unknown sources if prompted by your system settings, then tap install and open the application.</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="warning-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div class="warning-text">
+                    <strong>CRITICAL REQUIREMENT:</strong> Your device architecture <strong>MUST be 64-Bit</strong>. If your device runs on a 32-Bit system, the application will fail to launch or install.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="ios-section" class="content-section">
+        <div class="tutorial-container">
+            <div class="tutorial-title">
+                <i class="fa-brands fa-apple"></i> iOS Setup Center
+            </div>
+
+            <div class="method-tabs">
+                <div id="tab-method1" class="method-tab active" onclick="switchMethod(1)">
+                    <i class="fa-solid fa-bolt"></i> Method 1 (Direct)
+                </div>
+                <div id="tab-method2" class="method-tab" onclick="switchMethod(2)">
+                    <i class="fa-solid fa-computer"></i> Method 2 (Sideloadly)
+                </div>
+            </div>
+            
+            <!-- METHOD 1 CONTENT -->
+            <div id="content-method1" class="method-content active">
+                <ul class="step-list">
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Before watching the video, open this link: <a href="https://tinyurl.com/mwzp5aak" target="_blank" class="step-link">tinyurl.com/mwzp5aak</a></div>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Press <strong>Install</strong> on the pop-up message that appears on your screen.</div>
+                        </div>
+                    </li>
+
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Watch the step-by-step video tutorial below to complete the full setup:</div>
+                        </div>
+                        
+                        <video class="tutorial-video" controls>
+                            <source src="a.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+
+                        <div class="info-box">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div class="info-text">
+                                <strong>AFTER THE INSTALLATION:</strong> It will prompt you to enable developer mode. Go to <strong>Settings -> Privacy & Security -> Developer Mode</strong> to turn it on.
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="extra-box">
+                    <div class="extra-title">
+                        <i class="fa-solid fa-star"></i> EXTRA: Avoid Revokes
+                    </div>
+                    <div class="step-header" style="margin-bottom: 10px;">
+                        <div class="step-number" style="background: rgba(234, 179, 8, 0.15); color: #eab308; border-color: rgba(234, 179, 8, 0.3); font-size: 11px;"><i class="fa-solid fa-shield"></i></div>
+                        <div class="step-text">Download the <strong>Anti-Revoke DNS</strong> profile here: <a href="https://wsfteam.xyz/files/configurationprofiles/CFDNS-CP144.mobileconfig" target="_blank" class="step-link">Download DNS Profile</a></div>
+                    </div>
+                    <div class="info-box" style="border-color: rgba(234, 179, 8, 0.3); background: rgba(234, 179, 8, 0.05);">
+                        <i class="fa-solid fa-sliders" style="color: #eab308;"></i>
+                        <div class="info-text">
+                            Make sure to <strong>Enable</strong> it inside your iOS system settings under <strong>VPN & Device Management</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- METHOD 2 CONTENT -->
+            <div id="content-method2" class="method-content">
+                <p class="description" style="font-size: 14px; margin-bottom: 20px;">Follow this step-by-step tutorial to install Tale Stars on your iOS device using Sideloadly. Please ensure you have a lightning or USB-C cable handy to connect your device to your computer.</p>
+                
+                <h3 style="font-size: 18px; margin-bottom: 12px; color: #3b82f6;"><i class="fa-solid fa-file-circle-check"></i> 1. Prerequisites</h3>
+                <ul class="step-list" style="margin-bottom: 24px;">
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Before beginning, download the necessary files to your computer:
+                                <br><br>
+                                • <strong>Sideloadly:</strong> <a href="https://sideloadly.io/" target="_blank" class="step-link">sideloadly.io</a>
+                                <br>
+                                • <strong>Tale Stars IPA:</strong> <a href="https://t.me/talebrawl/403" target="_blank" class="step-link">t.me/talebrawl/403</a>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 style="font-size: 18px; margin-bottom: 12px; color: #3b82f6;"><i class="fa-solid fa-desktop"></i> 2. Computer Setup & Installation</h3>
+                <ul class="step-list" style="margin-bottom: 24px;">
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Open Sideloadly on your computer.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Connect your iPhone to your computer using a USB cable.</div>
+                        </div>
+                        <div class="warning-box" style="margin-top: 4px; border-color: rgba(239, 68, 68, 0.4);">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <div class="warning-text">
+                                <strong>IMPORTANT:</strong> If Sideloadly says "No Device Selected" and there's no Apple Device on the list, please <span class="click-fix-trigger" onclick="toggleAccordion('fix-drivers')">Click here to Fix It!</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Select the downloaded Tale Stars .ipa file.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Enter your Apple ID and sign in.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Click <strong>Start</strong> to begin the automated installation.</div>
+                        </div>
+                        <video class="tutorial-video" controls style="margin-top: 12px;">
+                            <source src="b.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </li>
+                </ul>
+
+                <h3 style="font-size: 18px; margin-bottom: 12px; color: #3b82f6;"><i class="fa-solid fa-mobile-screen"></i> 3. Enable Developer Mode</h3>
+                <p class="description" style="font-size: 14px; margin-bottom: 12px; text-align: left;">On your iPhone, you must enable Developer Mode before launching the app:</p>
+                <ul class="step-list" style="margin-bottom: 24px;">
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Open Settings.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Tap Privacy & Security.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Scroll down to the bottom and tap Developer Mode.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Toggle the switch to On and follow the on-screen prompts to restart your device.</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 style="font-size: 18px; margin-bottom: 12px; color: #3b82f6;"><i class="fa-solid fa-key"></i> 3.1 Trust the Profile</h3>
+                <ul class="step-list" style="margin-bottom: 24px;">
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <div class="step-text">After the device restarts, open Settings.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Tap General, then scroll down and tap VPN & Device Management.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Select the profile associated with your Apple ID.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Tap Trust, and confirm by tapping Trust again.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-header">
+                            <div class="step-number">5</div>
+                            <div class="step-text">The app will now be able to launch.</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="info-box" style="margin-left: 0; background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.1);">
+                    <i class="fa-solid fa-circle-info" style="color: #94a3b8;"></i>
+                    <div class="info-text" style="color: #94a3b8;">
+                        <strong>Important Note:</strong> If your phone eventually displays an "App no longer available" error, your 7-day free developer certificate has expired. To resolve this, simply connect your phone to your computer again and repeat the installation process using Sideloadly to refresh the license.
+                    </div>
+                </div>
+
+                <!-- TROUBLESHOOTING CATEGORIES -->
+                <div class="troubleshoot-section">
+                    <div class="troubleshoot-heading">
+                        <i class="fa-solid fa-screwdriver-wrench"></i> Troubleshooting & Error Fixes
+                    </div>
+
+                    <!-- FIX DRIVERS (CONNECTION) -->
+                    <div id="fix-drivers" class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion('fix-drivers')">
+                            <span><i class="fa-solid fa-link-slash" style="color:#ef4444;"></i> Connection Troubleshooting (Driver Fix)</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="info-text" style="margin-bottom: 14px;">If Sideloadly displays a "No device selected" error, your computer is missing the correct connection drivers. Fix this by following these steps:</p>
+                            <ul class="step-list">
+                                <li class="step-item"><div class="step-header"><div class="step-number">1</div><div class="step-text">Download 3uTools from <a href="https://www.3u.com/productswin" target="_blank" class="step-link">3u.com/productswin</a></div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">2</div><div class="step-text">Install and open the application.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">3</div><div class="step-text">Locate the driver repair utility and click Repair Drivers or Fix Now.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">4</div><div class="step-text">Re-open Sideloadly after the process finishes to detect your device.</div></div></li>
+                            </ul>
+                            <img src="https://i.imgur.com/YpCsiIT.png" alt="Driver Fix" class="step-img" style="margin-left:0; margin-top:16px;">
+                        </div>
+                    </div>
+
+                    <!-- LOGIN FAILED -->
+                    <div id="fix-login" class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion('fix-login')">
+                            <span><i class="fa-solid fa-right-to-bracket" style="color:#ef4444;"></i> Login Troubleshooting (Login Failed)</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="info-text" style="margin-bottom: 14px;">If Sideloadly displays a "Login Failed" error, this means you are 100% entering the wrong password for your Apple ID. This happens because your password might be outdated or incorrect. Fix this by resetting your Apple ID password directly from your iPhone by following these steps:</p>
+                            <ul class="step-list">
+                                <li class="step-item"><div class="step-header"><div class="step-number">1</div><div class="step-text">Open the Settings app on your iPhone.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">2</div><div class="step-text">Tap on your name (Apple ID) at the very top of the screen.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">3</div><div class="step-text">Go to Sign-In & Security, then tap on Change Password.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">4</div><div class="step-text">Enter your iPhone passcode, create a new password, and use this new password in Sideloadly to log in successfully.</div></div></li>
+                            </ul>
+                            <img src="https://i.imgur.com/W7B6Fql.png" alt="Login Failed Fix" class="step-img" style="margin-left:0; margin-top:16px;">
+                        </div>
+                    </div>
+
+                    <!-- XCODE DEVELOPMENT -->
+                    <div id="fix-xcode" class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion('fix-xcode')">
+                            <span><i class="fa-solid fa-ban" style="color:#ef4444;"></i> Account Troubleshooting (Xcode Error)</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="info-text" style="margin-bottom: 14px;">If Sideloadly displays a "This Apple ID cannot be used for development with Xcode" error, this means your Apple ID has Parental Control restrictions enabled. The only way to fix this issue is by creating a brand new Apple ID account with an adult age. Fix this by following these steps:</p>
+                            <ul class="step-list">
+                                <li class="step-item"><div class="step-header"><div class="step-number">1</div><div class="step-text">Open the Settings app on your iPhone and tap on your name at the very top.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">2</div><div class="step-text">Scroll all the way to the bottom of the page and tap Sign Out.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">3</div><div class="step-text">Tap Sign in to your iPhone and select the option to create a new Apple ID.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">4</div><div class="step-text">Set the birth date so the account age is over 18, finish the setup, and use this new account in Sideloadly.</div></div></li>
+                            </ul>
+                            <img src="https://i.imgur.com/BxONHsL.png" alt="Xcode Error Fix" class="step-img" style="margin-left:0; margin-top:16px;">
+                        </div>
+                    </div>
+
+                    <!-- INVALID FILE ERROR -->
+                    <div id="fix-invalid" class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion('fix-invalid')">
+                            <span><i class="fa-solid fa-file-circle-xmark" style="color:#ef4444;"></i> Installation Troubleshooting (Invalid File Error)</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="info-text" style="margin-bottom: 14px;">If Sideloadly displays an "Install failed: Guru Meditation f65043@1006:23a71c Invalid file" error, this is usually a temporary processing glitch or a system compatibility issue. Fix this by following these steps:</p>
+                            <ul class="step-list">
+                                <li class="step-item"><div class="step-header"><div class="step-number">1</div><div class="step-text">Click the Start button in Sideloadly multiple times until the installation goes through successfully.</div></div></li>
+                                <li class="step-item"><div class="step-header"><div class="step-number">2</div><div class="step-text">Switch to a completely different computer or laptop if the error keeps appearing after several attempts.</div></div></li>
+                            </ul>
+                            <img src="https://i.imgur.com/qItydTp.png" alt="Invalid File Fix" class="step-img" style="margin-left:0; margin-top:16px;">
+                        </div>
+                    </div>
+
+                    <!-- GURU MEDITATION ORIG -->
+                    <div id="fix-orig" class="accordion-item">
+                        <div class="accordion-header" onclick="toggleAccordion('fix-orig')">
+                            <span><i class="fa-solid fa-bug" style="color:#ef4444;"></i> Installation Troubleshooting (Guru Meditation Error)</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="info-text" style="margin-bottom: 14px;">If Sideloadly displays an "Install failed: Guru Meditation 556260@79:6edd68 init() missing 1 required positional argument: 'orig'" error, this means Sideloadly has a critical software conflict with your current operating system. Fix this by following this step:</p>
+                            <ul class="step-list">
+                                <li class="step-item"><div class="step-header"><div class="step-number">1</div><div class="step-text">Switch to a completely different computer or laptop to run Sideloadly and install the application.</div></div></li>
+                            </ul>
+                            <img src="https://i.imgur.com/FfVXMho.png" alt="Guru Meditation Fix" class="step-img" style="margin-left:0; margin-top:16px;">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <main id="config-section" class="content-section">
+        <div class="config-container">
+            <div class="tutorial-title" style="margin-bottom: 0;">
+                <i class="fa-solid fa-sliders"></i> Best Configuration
+            </div>
+            
+            <button class="btn btn-copy" onclick="copyConfigText(this)">
+                <i class="fa-regular fa-copy"></i> Copy Config
+            </button>
+
+            <div class="config-info">
+                <p class="primary-note">Use Only Aimbot/Kill Aura and auto dogde</p>
+                <p class="secondary-note">Less features you have turned on the hacks works better!</p>
+            </div>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div id="nav-home" class="nav-item active" onclick="showSection('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </div>
+        <div id="nav-android" class="nav-item" onclick="showSection('android')">
+            <i class="fa-brands fa-android"></i>
+            <span>Android</span>
+        </div>
+        <div id="nav-ios" class="nav-item" onclick="showSection('ios')">
+            <i class="fa-brands fa-apple"></i>
+            <span>iOS</span>
+        </div>
+        <div id="nav-config" class="nav-item" onclick="showSection('config')">
+            <i class="fa-solid fa-sliders"></i>
+            <span>Best Config</span>
+        </div>
+    </nav>
+
+    <script>
+        const configString = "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";
+
+        function copyConfigText(button) {
+            navigator.clipboard.writeText(configString).then(() => {
+                const originalText = button.innerHTML;
+                button.innerHTML = `<i class="fa-solid fa-check"></i> Copied!`;
+                button.style.background = "linear-gradient(135deg, #10b981 0%, #059669 100%)";
+                button.style.boxShadow = "0 4px 20px rgba(16, 185, 129, 0.3)";
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.style.background = "linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)";
+                    button.style.boxShadow = "0 4px 20px rgba(29, 78, 216, 0.3)";
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            if (sectionId === 'home') {
+                document.getElementById('home-section').classList.add('active');
+                document.getElementById('nav-home').classList.add('active');
+            } else if (sectionId === 'android') {
+                document.getElementById('android-section').classList.add('active');
+                document.getElementById('nav-android').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (sectionId === 'ios') {
+                document.getElementById('ios-section').classList.add('active');
+                document.getElementById('nav-ios').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (sectionId === 'config') {
+                document.getElementById('config-section').classList.add('active');
+                document.getElementById('nav-config').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function switchMethod(methodNum) {
+            document.querySelectorAll('.method-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.method-content').forEach(content => content.classList.remove('active'));
+            
+            document.getElementById('tab-method' + methodNum).classList.add('active');
+            document.getElementById('content-method' + methodNum).classList.add('active');
+        }
+
+        function toggleAccordion(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const isActive = el.classList.contains('active');
+                
+                // Opcjonalnie: zamyka inne rozwijane elementy (uncomment if wanted)
+                // document.querySelectorAll('.accordion-item').forEach(item => item.classList.remove('active'));
+                
+                if (!isActive) {
+                    el.classList.add('active');
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    el.classList.remove('active');
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
